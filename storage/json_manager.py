@@ -23,7 +23,7 @@ class JsonManager:
 
         communities =[Community.from_dict(c) for c in data.get("communities", [])]
         members=[Member.from_dict(m) for m in data.get("members",[])]
-        reports=[Report.from_dict(r) for r in data.get("members",[])]
+        reports=[Report.from_dict(r) for r in data.get("reports",[])]
 
         return communities, members, reports
 
