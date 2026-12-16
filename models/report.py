@@ -1,7 +1,7 @@
 from models.base import baseEntity
 
 class Report(baseEntity):
-    VALID_STATUSES=("Open", "In progress", "Resolved")
+    VALID_STATUSES=("Open", "In Progress", "Resolved")
 
     def __init__(self,title,description,community_id, author_id, status="Open",supporter_ids=None,entity_id=None,):
         
