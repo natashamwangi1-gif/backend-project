@@ -42,11 +42,14 @@ class Member(baseEntity):
             raise ValueError(f"Role must be one of:{', '.join(self.VALID_ROLES)}")
         self._role=formatted
 
-    def report(self, report_id):
-        if report_id not in self.report_ids:
-            self.report_ids.append(report_id)
+    def support_report(self,report):
+        if report.id not in self.report_ids:
+            self.report_ids.append(report.id)
+            report.add_supporter(self.id)
 
-    
+    def get_supported_reports (self,all_reports):
+        return[ r for r in all_reports if r.id in self.report_ids]
+
 
     def to_dict(self):
         return{
