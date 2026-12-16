@@ -1,9 +1,9 @@
 from models.base import baseEntity
 
-class member(baseEntity):
-    VALID_ROLES=("resident", "admin", "contractor")
+class Member(baseEntity):
+    VALID_ROLES=("Resident", "Admin", "Contractor")
 
-    def __init__(self, name,email, community_id, role="resident", report_ids=None, entity_id=None):
+    def __init__(self, name,email, community_id, role="Resident", report_ids=None, entity_id=None):
         super().__init__(entity_id)
         self.name=name
         self.email=email
@@ -36,15 +36,20 @@ class member(baseEntity):
         return self._role
 
     @role.setter
-    def role(self,value):
+    def role(self, value):
         formatted=value.strip().capitalize()
         if formatted not in self.VALID_ROLES:
             raise ValueError(f"Role must be one of:{', '.join(self.VALID_ROLES)}")
         self._role=formatted
 
-    def report(self, report_id):
-        if report_id not in self.report_ids:
-            self.report_ids.append(report_id)
+    def support_report(self,report):
+        if report.id not in self.report_ids:
+            self.report_ids.append(report.id)
+            report.add_supporter(self.id)
+
+    def get_supported_reports (self,all_reports):
+        return[ r for r in all_reports if r.id in self.report_ids]
+
 
     def to_dict(self):
         return{

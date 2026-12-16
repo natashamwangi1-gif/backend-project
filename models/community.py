@@ -18,13 +18,19 @@ class Community(baseEntity):
 
     @property
     def location(self):
-        return self._location
+        return self._location   
 
     @location.setter
     def location(self,value):
         if not value or not value.strip():
             raise ValueError("location cannot be empty")
         self._location=value.strip()
+
+    def get_members(self, all_members):
+        return[m for m in all_members if m.community_id == self.id]
+
+    def get_reports(self, all_reports):
+            return[r for r in all_reports if r.community_id == self.id]
 
     def to_dict(self):
         return{

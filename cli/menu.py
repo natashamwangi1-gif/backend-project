@@ -26,7 +26,7 @@ class FixMyBlockCLI:
             print("5. Submit New Issue Report")
             print("6. View All Reports")
             print("7. Update Report Status")
-            print("8. Upvote a Report (Many-to-Many)")
+            print("8. support a Report (Many-to-Many)")
             print("9. Delete a Report")
             print("0. Save & Exit")
             print("=" * 45)
@@ -49,7 +49,7 @@ class FixMyBlockCLI:
                 elif choice == "7":
                     self.update_report_status()
                 elif choice == "8":
-                    self.upvote_report()
+                    self.report()
                 elif choice == "9":
                     self.delete_report()
                 elif choice == "0":
@@ -77,9 +77,10 @@ class FixMyBlockCLI:
             print("No communities found.")
             return
         print("\n--- COMMUNITIES ---")
+
         for c in self.communities:
-            c_members = [m for m in self.members if m.community_id == c.id]
-            c_reports = [r for r in self.reports if r.community_id == c.id]
+            c_members = c.get_members(self.members)
+            c_reports = c.get_reports(self.reports)
             print(f"{c} | Members: {len(c_members)} | Reports: {len(c_reports)}")
 
     
@@ -111,7 +112,7 @@ class FixMyBlockCLI:
         for m in self.members:
             comm = self._find_by_id(self.communities, m.community_id)
             comm_name = comm.name if comm else "Unknown"
-            print(f"{m} | Community: {comm_name} | Upvotes Given: {len(m.upvoted_report_ids)}")
+            print(f"{m} | Community: {comm_name} | Supports Given: {len(m.report_ids)}")
 
     
     def create_report(self):
@@ -144,7 +145,7 @@ class FixMyBlockCLI:
 
     def view_reports(self):
         if not self.reports:
-            print("No reports submitted yet.")
+            print("No reports have been submitted yet")
             return
         
         print("\n--- ISSUE REPORTS ---")
@@ -188,8 +189,7 @@ class FixMyBlockCLI:
         if not report:
             raise ValueError("Report id not found")
 
-        member.report(report.id)
-        report.add_supporter(member.id)
+        member.support_report(report)
         self._save()
         print(f"{member.name} reported'{report.title}'! Total reports: {len(report.supporter_ids)}")
 

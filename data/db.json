@@ -1,5 +1,34 @@
 {
-    "communities": [],
-    "members": [],
-    "reports": []
+    "communities": [
+        {
+            "id": "2a94f673",
+            "name": "2",
+            "location": "juja"
+        }
+    ],
+    "members": [
+        {
+            "id": "33a2c395",
+            "name": "nat",
+            "email": "nat123@gmail.com",
+            "community_id": "2a94f673",
+            "role": "Resident",
+            "report_ids": [
+                "c8960442"
+            ]
+        }
+    ],
+    "reports": [
+        {
+            "id": "c8960442",
+            "title": "broken streetlight",
+            "description": "the security lights have been out for long",
+            "community_id": "2a94f673",
+            "author_id": "33a2c395",
+            "status": "In Progress",
+            "supporter_ids": [
+                "33a2c395"
+            ]
+        }
+    ]
 }
