@@ -26,7 +26,7 @@ class FixMyBlockCLI:
             print("5. Submit New Issue Report")
             print("6. View All Reports")
             print("7. Update Report Status")
-            print("8. Upvote a Report (Many-to-Many)")
+            print("8. support a Report (Many-to-Many)")
             print("9. Delete a Report")
             print("0. Save & Exit")
             print("=" * 45)
@@ -189,8 +189,7 @@ class FixMyBlockCLI:
         if not report:
             raise ValueError("Report id not found")
 
-        member.report(report.id)
-        report.add_supporter(member.id)
+        member.support_report(report)
         self._save()
         print(f"{member.name} reported'{report.title}'! Total reports: {len(report.supporter_ids)}")
 
