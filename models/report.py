@@ -41,7 +41,7 @@ class Report(baseEntity):
     def status(self,value):
         formatted =value.strip().title()
         if formatted not in self.VALID_STATUSES:
-            raise ValueError(f"status must not be one of:{', '.join(self.VALID_STATUSES)}")
+            raise ValueError(f"status must be one of:{', '.join(self.VALID_STATUSES)}")
         self._status=formatted
 
     def add_supporter(self,member_id):
