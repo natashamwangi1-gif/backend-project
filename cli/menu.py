@@ -152,10 +152,14 @@ class FixMyBlockCLI:
         for r in self.reports:
             comm = self._find_by_id(self.communities, r.community_id)
             author = self._find_by_id(self.members, r.author_id)
+            supporters =[m.name for m in self.members if m.id in r.supporter_ids]
+            supporter_names=",".join(supporters)if supporters else "none yet"
+        
             comm_name = comm.name if comm else "Unknown"
             author_name = author.name if author else "Unknown"
             print(f"{r} | Community: {comm_name} | By: {author_name}")
             print(f"   Details: {r.description}")
+            print(f" supported by ({len(supporters)}):{supporter_names}")
 
     def update_report_status(self):
         self.view_reports()
